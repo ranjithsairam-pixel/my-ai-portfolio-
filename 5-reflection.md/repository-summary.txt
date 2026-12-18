@@ -1,0 +1,147 @@
+REPOSITORY SUMMARY: my-ai-portfolio (main branch)
+===================================================
+
+What it is
+----------
+A student portfolio for a Generative AI course. It is organised into five
+numbered folders, one per assignment. Parts 1 to 3 hold completed work, part 4
+is a working Streamlit app with unfinished documentation, and part 5 is empty.
+The zip came from GitHub (main branch, commit c198a81). It has 28 files, about
+2 MB in total, and no git history.
+
+
+URGENT: SECURITY ISSUE
+----------------------
+File: 4-ai-mini-project/.env.example
+
+This file contains what looks like a REAL Groq API key (it starts with "gsk_"),
+not a placeholder. The .gitignore protects ".env" but not ".env.example", so
+the key is committed in the repository. If the repo is public, anyone can use
+that key.
+
+What to do:
+  1. Log in to the Groq console and revoke or delete that key now.
+  2. Create a new key and keep it only in .env or .streamlit/secrets.toml
+     (both are already git-ignored).
+  3. Replace the value in .env.example with a placeholder:
+         GROQ_API_KEY=your_groq_api_key_here
+     (app.py already treats "your_groq_api_key_here" as "no key set".)
+  4. Removing it from the file is not enough, because it stays in the git
+     history. Revoking the key is the step that actually protects you.
+
+
+FOLDER-BY-FOLDER
+----------------
+
+1-prompt-templates/   (done, but only as screenshots)
+  - Three Word files: PROMPT TASK-1.docx, PROMPT TASK -2.docx, PROMPT TASK-3.docx
+  - They contain no typed text. Each holds two screenshots (6 images total) of
+    prompts run in Claude and ChatGPT. I viewed four of the six images.
+  - Task 1: classifying lab feedback as Positive/Negative/Neutral, comparing a
+    plain prompt with one that adds worked examples (few-shot) in both tools.
+  - Task 2: a structured prompt (role, audience, format, word limit, "if unsure,
+    say so") asking for an explanation of how a diode works.
+  - Task 3: a generated one-page flyer template for a logistics and trading
+    business ("From source to shelf."), with placeholders such as
+    [YOUR BUSINESS NAME].
+  - README.md is empty.
+
+2-ai-coding/   (done)
+  - sentiment_ananalysis.ipynb: Hugging Face "transformers" sentiment
+    classifier on two sample reviews, plus a text-generation pipeline.
+  - text.ipynb: GPT-2 text generation with a fixed seed ("the capital of india
+    is").
+  - tokenizer.ipynb: uses tiktoken (cl100k_base) to compare token counts.
+    Result: an English sentence of 25 characters is 7 tokens, but the Tamil
+    word "vanakkam" (7 characters) is 11 tokens and a 23-character Tamil
+    sentence is 34 tokens. In other words, Tamil costs far more tokens than
+    English for the same amount of text. This is a good finding to build on in
+    the reflection.
+  - The notebooks have Colab badges linking to other GitHub accounts
+    (shyamganeshdurairaj/genaai and Giri-2412/genaai), so they appear to
+    originate from, or be shared with, those repos.
+  - README.md is empty.
+
+3-productivity/   (done, with missing input files)
+  - email_genrator.ipynb: reads students.csv and builds personalised result
+    emails based on marks (80+ "Excellent work", 60+ "Good progress", otherwise
+    asks the student to meet for support).
+  - presentation_creation.ipynb: reads slides.csv and builds a PowerPoint with
+    python-pptx (13 slides, 65 total minutes, per-presenter minute totals).
+  - report_generator.ipynb: reads sales.csv, computes totals by region and
+    month in INR, and makes charts with matplotlib.
+  - The CSV files (students.csv, slides.csv, sales.csv) are NOT in the repo,
+    so the notebooks cannot be re-run from a fresh download. Their saved
+    outputs do show they ran.
+  - Two README files exist (README.md and readme.md), both empty.
+
+4-ai-mini-project/   (main project: app built, docs unfinished)
+  Social Media Post Performance Analyzer, a Streamlit app.
+  Files: app.py, generate_data.py, requirements.txt, README.md, test-log.md,
+         .env.example, .gitignore
+
+  How it works:
+    1. generate_data.py creates 140 rows of synthetic social media posts
+       (Instagram, LinkedIn, X) with built-in patterns: videos and Friday
+       posts do better, evenings (18:00 to 20:00) do better, and questions get
+       a boost. It also adds edge cases: zero-engagement posts and emoji-only
+       captions. The output is data/social_posts.csv.
+    2. app.py lets the user upload a CSV or tick "Use sample data". It checks
+       the file (empty file, missing columns, bad dates or numbers), cleans it
+       with pandas, and computes an engagement score
+       (1 x likes + 2 x comments + 3 x shares).
+    3. It shows metrics and three bar charts (by post type, day and hour), the
+       best day and hour, and the top 10 posts.
+    4. Only the computed stats and the top 10 captions are sent to Groq (model
+       openai/gpt-oss-20b), never the whole CSV. Two buttons: "Identify caption
+       patterns" and "Generate 5 post ideas".
+    5. The AI answers are checked in Python: the JSON is parsed safely, keys,
+       platform and post type are validated, best_time must equal the slot
+       calculated by pandas, copied captions are rejected, and hashtags are
+       scanned against a sensitive-terms list.
+  Overall the code is clean and careful. Calculations are kept in pandas and
+  the AI only writes caption text, which is a sound design.
+
+  Gaps and problems:
+    - README.md still has placeholders: "Test Results", "Improvement and
+      Re-test" and "Live App Link" are unfilled, and the problem/dataset
+      section is still instructions in brackets.
+    - test-log.md lists 10 planned tests but every result says "Not run".
+    - README refers to prompts/prompts.md, which is not in the repo (the
+      prompts currently live inside app.py).
+    - data/social_posts.csv is not committed; it has to be generated first.
+    - The hashtag check matches substrings, so harmless tags can be flagged
+      (for example "#whatever" contains "hate", and "#secure" contains "cure").
+    - Some Streamlit versions warn that use_container_width is deprecated.
+
+5-reflection.md/   (empty)
+  - This is a FOLDER named "5-reflection.md" with an empty README.md inside.
+    It was probably meant to be a single file called 5-reflection.md.
+    Nothing has been written yet.
+
+Root README.md
+  - Contains only the title "# my-ai-portfolio-". There is no overview of the
+    portfolio.
+
+
+OVERALL STATUS
+--------------
+  Part 1 Prompt templates   Done (screenshots only, README empty)
+  Part 2 AI coding          Done (README empty)
+  Part 3 Productivity       Done (input CSVs missing, READMEs empty)
+  Part 4 Mini project       App built; README, tests and live link unfinished
+  Part 5 Reflection         Not started
+
+
+SUGGESTED NEXT STEPS (in priority order)
+----------------------------------------
+  1. Revoke the exposed Groq key and fix .env.example (see above).
+  2. Run the 10 tests in test-log.md and record real Pass/Fail results.
+  3. Finish the 4-ai-mini-project README (results, one prompt improvement and
+     re-test, deployed Streamlit link) and add the prompts file it mentions.
+  4. Write the reflection, and rename the folder to a file (5-reflection.md).
+  5. Add short READMEs for parts 1 to 3 and a proper root README.
+  6. Add the missing CSV files (or sample versions) for part 3, and type out
+     the prompts from the Word screenshots as text.
+  7. Fix filename typos (sentiment_ananalysis, email_genrator) and merge the
+     duplicate README.md / readme.md in 3-productivity.
